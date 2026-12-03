@@ -29,7 +29,7 @@ function NextUp({ child }) {
   )
 }
 
-export function ChildCard({ child }) {
+export function ChildCard({ child, onGrownups = null }) {
   const { balances, chores, entries, today, settings } = useStore()
   const p = progressOf(chores, entries, child.id, today)
   return (
@@ -38,6 +38,7 @@ export function ChildCard({ child }) {
         <Avatar child={child} size={64} onColor />
         <div className="who"><b>{child.name}</b><span style={{ opacity: .9, fontSize: 14 }}>{p.claimed} of {p.total} done today</span></div>
         <StarPill n={balances[child.id] || 0} light title={settings.pointsName} />
+        {onGrownups ? <button className="icon-btn cc-lock" onClick={onGrownups} aria-label="Grown-ups"><Icon name="lock" size={22} color="#fff" /></button> : null}
       </div>
       <NextUp child={child} />
       <MakeItRight child={child} />
@@ -53,19 +54,20 @@ export default function Kids({ view, go, onlyChildId = null, onGrownups = null }
   const child = kids.find((k) => k.id === sel)
   if (onlyChildId) {
     return (
-      <div className="ha">
-        <nav className="ha-tabs" aria-label="Tablet">
-          {child ? <span className="ha-tab on"><Avatar child={child} size={30} />{child.name}</span> : null}
-          <span className="grow" />
-          {onGrownups ? <button className="ha-tab" onClick={onGrownups} aria-label="Grown-ups"><Icon name="lock" size={22} />Grown-ups</button> : null}
-        </nav>
+      <div className="ha solo">
         {child ? (
           <div className="masonry">
-            <div className="col"><ChildCard child={child} /></div>
+            <div className="col"><ChildCard child={child} onGrownups={onGrownups} /></div>
             <div className="col"><RoutineCard child={child} /><FamilyGoalCard /></div>
             <div className="col"><RewardsCard child={child} /></div>
           </div>
-        ) : <div className="empty"><b>This tablet&apos;s child is no longer set up</b><span>A grown-up can choose who it belongs to in Setup.</span></div>}
+        ) : (
+          <div className="empty">
+            <b>This tablet&apos;s child is no longer set up</b>
+            <span>A grown-up can choose who it belongs to in Setup.</span>
+            {onGrownups ? <button className="btn" onClick={onGrownups}><Icon name="lock" size={18} />Grown-ups</button> : null}
+          </div>
+        )}
       </div>
     )
   }

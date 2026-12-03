@@ -129,7 +129,12 @@ with sync_playwright() as pw:
     j = device(b, 1200, 760)
     pair(j)
     j.click(".role:has-text(\"Jordan's tablet\")"); j.wait_for_selector('.crow', timeout=8000)
-    check("Jordan's tablet shows only Jordan", j.locator('.ha-tab.on').inner_text().strip() == 'J\nJordan' or 'Jordan' in j.locator('.ha-tabs').inner_text())
+    check("Jordan's tablet shows only Jordan", j.locator('.cc-hd').count() == 1 and 'Jordan' in j.locator('.cc-hd').inner_text())
+    check("Jordan's tablet has no bar across the top", j.locator('.ha-tabs').count() == 0 and j.locator('.proto').count() == 0)
+    j.click('.cc-hd button[aria-label="Grown-ups"]'); j.wait_for_timeout(300)
+    check("Jordan's tablet keeps a way in for grown-ups", j.locator('.modal').count() == 1)
+    j.click('.modal button:has-text("Cancel")'); j.wait_for_timeout(200)
+    j.screenshot(path='/home/claude/shots/app/web-jordan-tablet.png')
     j.locator('.crow', has_text='Set the table').locator('.box').click(); j.wait_for_timeout(1200)
     check('tablet claim is waiting', 'Waiting for a grown-up' in j.locator('.crow', has_text='Set the table').inner_text())
     # Kimi's phone
