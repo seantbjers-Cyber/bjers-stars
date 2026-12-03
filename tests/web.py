@@ -2,7 +2,7 @@
 import json, subprocess, sys, time, secrets
 from playwright.sync_api import sync_playwright
 
-ROOT = '/home/claude/stars'
+ROOT = '/home/claude/bjers-stars'
 seed = json.load(open(f'{ROOT}/scripts/seed.json'))
 SUPA = 'https://npmcpbepoylgvyeuhsos.supabase.co'
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '4180', '--directory', f'{ROOT}/dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -113,6 +113,18 @@ with sync_playwright() as pw:
     doc = next((v['data'] for p_, v in fake.docs.items() if p_.startswith('log/kellan.')), None)
     check('kitchen claim reached the database', bool(doc) and doc.get('childId') == 'kellan' and any(e.get('refId') == 'm-dressed' and e['status'] == 'approved' for e in doc['entries'].values()))
     check('kitchen shows Done', 'Done!' in k.locator('.krow', has_text='Get dressed').inner_text())
+    # No PIN yet: the grown-ups box offers to set one and goes straight to it
+    k.click('.k-bar button[aria-label="Grown-ups"]'); k.wait_for_timeout(300)
+    check('no-PIN box offers Set a PIN', k.locator('.modal button:has-text("Set a PIN")').count() == 1)
+    k.screenshot(path='/home/claude/shots/app/web-gate-nopin.png')
+    k.click('.modal button:has-text("Set a PIN")'); k.wait_for_timeout(600)
+    check('Set a PIN opens Setup with the PIN section first', k.locator('.pbody h1:has-text("Setup")').count() == 1 and k.locator('.pbody .setup-sec h3').first.inner_text() == 'Parent PIN')
+    k.set_viewport_size({'width': 1333, 'height': 582}); k.wait_for_timeout(300)
+    box = k.locator('.side-foot .side-item').bounding_box()
+    check('Setup stays in view on a short tablet screen', box is not None and box['y'] + box['height'] <= 582)
+    k.screenshot(path='/home/claude/shots/app/web-setup-short.png')
+    k.set_viewport_size({'width': 1280, 'height': 800})
+    k.click('button[aria-label="Lock the grown-up screens"]'); k.wait_for_timeout(400)
     # Jordan's tablet
     j = device(b, 1200, 760)
     pair(j)
@@ -135,8 +147,12 @@ with sync_playwright() as pw:
     # Parent PIN set from the phone, then used on the kitchen screen
     m.goto('http://localhost:4180/#panel-setup'); m.wait_for_selector('text=Parent PIN', timeout=8000)
     m.fill('input[aria-label="New parent PIN"]', '1234'); m.click('button:has-text("Set PIN")'); m.wait_for_timeout(800)
+    m.click('button[aria-label="Menu"]'); m.wait_for_timeout(400)
+    box = m.locator('.side-foot .side-item').bounding_box()
+    check('Setup stays in view in the phone menu', box is not None and box['x'] >= 0 and box['y'] + box['height'] <= 844)
+    m.click('.side-foot .side-item'); m.wait_for_timeout(300)
     k.wait_for_timeout(4500)
-    k.click('.switch-btn'); k.wait_for_timeout(200)
+    if k.locator('.switch-btn').count(): k.click('.switch-btn'); k.wait_for_timeout(200)
     k.click('.k-bar button[aria-label="Grown-ups"]'); k.wait_for_timeout(300)
     for dgt in '1111': k.click(f'.gate .pin-pad >> text="{dgt}"')
     k.wait_for_timeout(400)

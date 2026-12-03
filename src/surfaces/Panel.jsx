@@ -453,6 +453,7 @@ function SetupPage() {
   return (
     <>
       <div className="toolbar"><h1>Setup</h1></div>
+      {mode === 'web' ? <DevicesSection /> : null}
       <div className="setup-sec">
         <h3>Family</h3>
         <div className="grid2">
@@ -473,7 +474,6 @@ function SetupPage() {
         <Field label="Approve claims nobody reviews after" row><select value={settings.autoApproveHours || 0} onChange={(e) => save({ autoApproveHours: Number(e.target.value) })}><option value={0}>Never</option>{[2, 4, 8, 12, 24].map((n) => <option key={n} value={n}>{n} hours</option>)}</select></Field>
         <Toggle checked={!!settings.allowNegative} onChange={(v) => save({ allowNegative: v })} label="Let a balance go below zero" hint="Off matches TaskMate's default and the research brief." />
       </div>
-      {mode === 'web' ? <DevicesSection /> : null}
       <div className="setup-sec">
         <h3>Where this is saved</h3>
         <span className="muted">{mode === 'web' ? 'In the family database. Every paired device sees the same chores, stars and approvals within a few seconds.' : mode === 'db' ? 'In this page\'s shared family database. Anyone you share the page with as a contributor sees the same chores, stars and approvals, live.' : 'In this browser only. Open the page signed in to claude.ai to use the shared family database.'}</span>
@@ -549,7 +549,7 @@ export default function Panel({ view, go }) {
     ['EARN'], ['chores', 'check-circle', 'Chores', Object.keys(chores).length],
     ['SPEND'], ['rewards', 'gift', 'Rewards', Object.keys(rewards).length], ['goal', 'trophy', 'Family goal'],
     ['ADJUST'], ['bonuses', 'bolt', 'Bonuses'], ['penalties', 'alert', 'Penalties', Object.keys(penalties).length],
-    ['REVIEW'], ['activity', 'pulse', 'Activity'], ['SYSTEM'], ['setup', 'cog', 'Setup'],
+    ['REVIEW'], ['activity', 'pulse', 'Activity'],
   ], [needs, kids.length, chores, rewards, penalties])
   const nav2 = (id) => { go(`panel-${id}`); setOpen(false) }
   const PageEl = {
@@ -571,6 +571,9 @@ export default function Panel({ view, go }) {
             <Icon name={n[1]} size={21} /><span>{n[2]}</span>{n[3] ? <span className={`n ${n[4] ? 'hot' : ''}`}>{n[3]}</span> : null}
           </button>
         )))}
+        <div className="side-foot">
+          <button className={`side-item ${page === 'setup' ? 'on' : ''}`} onClick={() => nav2('setup')} title="Setup"><Icon name="cog" size={21} /><span>Setup</span></button>
+        </div>
       </aside>
       <div className="pmain">
         <div className="ptop">

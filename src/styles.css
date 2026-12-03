@@ -359,7 +359,10 @@ button.chip { border: 0; min-height: 28px }
 /* ---------- admin panel ---------- */
 .panel { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: calc(100vh - 46px); background: var(--panel) }
 .panel.collapsed { grid-template-columns: 68px minmax(0, 1fr) }
-.side { position: sticky; top: 46px; align-self: start; height: calc(100vh - 46px); overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 12px 10px 24px }
+.side { position: sticky; top: 46px; align-self: start; height: calc(100vh - 46px); height: calc(100dvh - 46px); overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 12px 10px 0; display: flex; flex-direction: column }
+.side > * { flex: none }
+.side-foot { position: sticky; bottom: 0; margin-top: auto; padding: 8px 0 12px; background: var(--side); border-top: 1px solid var(--line) }
+@media (max-height: 820px) { .side-grp { padding: 9px 10px 3px } .side-item { min-height: 38px; padding: 7px 10px } .side-brand { padding-bottom: 10px } }
 .side-brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px }
 .side-brand .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--tm-blue); display: flex; align-items: center; justify-content: center; flex: none }
 .side-brand b { display: block; font-size: 16px }

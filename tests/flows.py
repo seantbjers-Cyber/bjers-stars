@@ -1,7 +1,7 @@
 import json, subprocess, sys, time
 from playwright.sync_api import sync_playwright, expect
 
-ROOT = '/home/claude/stars'
+ROOT = '/home/claude/bjers-stars'
 seed = json.load(open(f'{ROOT}/scripts/seed.json'))
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '4174', '--directory', f'{ROOT}/dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(0.8)

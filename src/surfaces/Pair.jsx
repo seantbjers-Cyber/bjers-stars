@@ -77,7 +77,7 @@ export function RoleChooser() {
 }
 
 // A four-digit parent PIN in front of grown-up screens on shared and kids' devices.
-export function ParentGate({ open, onClose, onOk }) {
+export function ParentGate({ open, onClose, onOk, onSetPin }) {
   const { settings } = useStore()
   const pin = settings.parentPin ? String(settings.parentPin) : ''
   const [code, setCode] = useState('')
@@ -89,8 +89,8 @@ export function ParentGate({ open, onClose, onOk }) {
   if (!pin) {
     return (
       <Modal open onClose={onClose} title="Grown-ups"
-        actions={<><button className="btn" onClick={onClose}>Cancel</button><button className="btn primary" onClick={onOk}>Continue</button></>}>
-        <p style={{ margin: 0 }}>No parent PIN is set yet, so anyone can open the grown-up screens. Set one in Setup to lock them.</p>
+        actions={<><button className="btn" onClick={onClose}>Cancel</button><button className="btn" onClick={onOk}>Continue without one</button>{onSetPin ? <button className="btn primary" onClick={onSetPin}>Set a PIN</button> : null}</>}>
+        <p style={{ margin: 0 }}>No parent PIN is set yet, so anyone can open the grown-up screens.</p>
       </Modal>
     )
   }

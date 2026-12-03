@@ -99,7 +99,7 @@ export default function App() {
       {surface === 'kids' ? <Kids view={locked ? start : view} go={go} onlyChildId={locked ? dev.childId : null} onGrownups={locked ? openGate : null} /> : null}
       {surface === 'parents' ? <Parents /> : null}
       {surface === 'panel' ? <Panel view={view} go={go} /> : null}
-      <ParentGate open={gate} onClose={() => setGate(false)} onOk={() => { setGate(false); setUnlocked(true); touched.current = Date.now(); go('parents') }} />
+      <ParentGate open={gate} onClose={() => setGate(false)} onOk={() => { setGate(false); setUnlocked(true); touched.current = Date.now(); go('parents') }} onSetPin={() => { setGate(false); setUnlocked(true); touched.current = Date.now(); go('panel-setup') }} />
       <Toast toast={st.toast} />
     </>
   )
