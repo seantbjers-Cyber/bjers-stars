@@ -1,0 +1,54 @@
+# Bjers Stars (prototype)
+
+A chores, routines and stars app for the family. This first version deliberately imitates
+TaskMate's layout so we can see how a standard app in this space looks and behaves before
+designing our own. See NOTICES.md.
+
+## Screens
+- Kitchen screen (`#wall`): TaskMate's wall-tablet kiosk. Who's there picker, optional PIN,
+  big Done buttons, today ring, idle switch countdown, routine mode, rewards.
+- Kids' tablets (`#kids-<childId>`): a Home Assistant style dashboard with a tab per child.
+- Parents (`#parents`): parent dashboard, approvals, penalties, chore board, activity.
+- Admin panel (`#panel-...`): TaskMate's sidebar panel for children, chores, rewards,
+  family goal, bonuses, penalties, activity and setup.
+
+## Data
+- `src/data/store.jsx` holds all state and actions. It talks to an adapter:
+  `adapters/supa.js` (the family web app), `adapters/db.js` (the Claude artifact's shared
+  database) or `adapters/local.js` (this browser only, used for tests).
+- Collections: `family` (settings, goal), `children`, `chores`, `rewards`, `penalties`, `log`.
+- `log/<childId>.<YYYY-MM-DD>` holds one child's day as a map of entries. Entries are never
+  deleted; status changes record approvals, rejections, withdrawals and undos, and balances
+  are computed from them.
+- Chores pay on approval (TaskMate's behavior). Reward requests set stars aside at once.
+
+## Family web app
+`npm run build:web` builds the version the tablets and phones use. It reads `.env.web`, which
+holds public values only, and keeps everything in the Supabase project the household recipes
+app already uses, in four tables named `bs_families`, `bs_devices`, `bs_docs` and
+`bs_pairing`. The browser cannot read or write those tables. Row level security is on with
+no policies and the table grants are revoked, so the only way in is a set of `bs_` database
+functions, each of which checks a device key.
+
+Each device pairs once with an eight character setup code and gets its own random key; the
+database stores only a hash of it. The device then picks a role: the kitchen screen, one
+child's tablet, or a grown-up device. Kitchen and child devices stay on their screen. The
+grown-up screens on them open with the parent PIN set in Setup and lock again after three
+minutes. Setup on a grown-up device lists every paired device, removes one, and makes new
+setup codes.
+
+Each device asks for changes every three seconds while its screen is on and every thirty
+seconds while hidden. A change shows on screen at once and is sent in the background. There
+is no offline queue yet: a change made without a connection is undone, and a banner says the
+connection is down.
+
+Vercel builds the `main` branch with `npm run build:web` (see `vercel.json`) and publishes
+`dist/`.
+
+## Build and test
+    npm install
+    npx vite build                         # Claude artifact version
+    npm run build:web                      # family web app
+    node scripts/seed.mjs 2026-12-02 5     # sample family -> scripts/seed.json
+    python3 tests/flows.py                 # artifact version, end to end, against dist/
+    python3 tests/web.py                   # web app against a stand-in for the bs_ functions

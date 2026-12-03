@@ -1,0 +1,1417 @@
+{
+ "family/settings": {
+  "familyName": "The Bjers Family",
+  "pointsName": "Stars",
+  "kioskIdleSeconds": 60,
+  "showPointsOnKiosk": true,
+  "showRewardsOnKiosk": true,
+  "autoApproveHours": 0,
+  "allowNegative": false,
+  "undoSeconds": 10,
+  "sounds": true
+ },
+ "family/goal": {
+  "name": "A trip to the zoo",
+  "description": "We pick the day together when the jar is full",
+  "target": 200,
+  "icon": "trophy",
+  "since": 1795863600000
+ },
+ "children/jordan": {
+  "name": "Jordan",
+  "color": "#ff7043",
+  "icon": null,
+  "pin": null,
+  "preReader": false,
+  "order": 0
+ },
+ "children/kellan": {
+  "name": "Kellan",
+  "color": "#42a5f5",
+  "icon": null,
+  "pin": null,
+  "preReader": false,
+  "order": 1
+ },
+ "chores/m-dressed": {
+  "name": "Get dressed",
+  "description": "",
+  "icon": "shirt",
+  "points": 1,
+  "period": "morning",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": false,
+  "routine": true,
+  "active": true,
+  "order": 0
+ },
+ "chores/m-teeth": {
+  "name": "Brush teeth",
+  "description": "",
+  "icon": "toothbrush",
+  "points": 1,
+  "period": "morning",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": false,
+  "routine": true,
+  "active": true,
+  "order": 1
+ },
+ "chores/m-bed": {
+  "name": "Make bed",
+  "description": "",
+  "icon": "bed",
+  "points": 2,
+  "period": "morning",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": true,
+  "active": true,
+  "order": 2
+ },
+ "chores/m-bag": {
+  "name": "Shoes and backpack by the door",
+  "description": "",
+  "icon": "backpack",
+  "points": 1,
+  "period": "morning",
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "assigned": [],
+  "needsApproval": false,
+  "routine": true,
+  "active": true,
+  "order": 3
+ },
+ "chores/a-table": {
+  "name": "Set the table",
+  "description": "",
+  "icon": "table",
+  "points": 2,
+  "period": "afternoon",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": false,
+  "active": true,
+  "order": 4
+ },
+ "chores/n-pjs": {
+  "name": "Pajamas on",
+  "description": "",
+  "icon": "hanger",
+  "points": 1,
+  "period": "night",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": false,
+  "routine": true,
+  "active": true,
+  "order": 5
+ },
+ "chores/n-teeth": {
+  "name": "Brush teeth",
+  "description": "",
+  "icon": "toothbrush",
+  "points": 1,
+  "period": "night",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": false,
+  "routine": true,
+  "active": true,
+  "order": 6
+ },
+ "chores/n-toys": {
+  "name": "Toys away",
+  "description": "",
+  "icon": "toys",
+  "points": 2,
+  "period": "night",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": true,
+  "active": true,
+  "order": 7
+ },
+ "chores/x-hamper": {
+  "name": "Clothes in the hamper",
+  "description": "",
+  "icon": "basket",
+  "points": 1,
+  "period": "anytime",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": false,
+  "active": true,
+  "order": 8
+ },
+ "chores/x-dishwasher": {
+  "name": "Help unload the dishwasher",
+  "description": "",
+  "icon": "dishwasher",
+  "points": 5,
+  "period": "anytime",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": false,
+  "active": true,
+  "order": 9
+ },
+ "chores/x-plants": {
+  "name": "Water the plants",
+  "description": "",
+  "icon": "watering-can",
+  "points": 3,
+  "period": "anytime",
+  "days": [
+   0,
+   3,
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": false,
+  "active": true,
+  "order": 10
+ },
+ "chores/x-socks": {
+  "name": "Match the socks",
+  "description": "",
+  "icon": "washer",
+  "points": 5,
+  "period": "anytime",
+  "days": [
+   6
+  ],
+  "assigned": [],
+  "needsApproval": true,
+  "routine": false,
+  "active": true,
+  "order": 11
+ },
+ "rewards/r-story": {
+  "name": "Extra bedtime story",
+  "description": "One more chapter tonight",
+  "icon": "book-page",
+  "cost": 5,
+  "active": true,
+  "order": 0
+ },
+ "rewards/r-dessert": {
+  "name": "Pick tonight's dessert",
+  "description": "",
+  "icon": "ice-cream",
+  "cost": 6,
+  "active": true,
+  "order": 1
+ },
+ "rewards/r-movie": {
+  "name": "Choose the family movie",
+  "description": "Friday movie night",
+  "icon": "movie",
+  "cost": 15,
+  "active": true,
+  "order": 2
+ },
+ "rewards/r-game": {
+  "name": "Board game with a grown-up",
+  "description": "Your pick, one round",
+  "icon": "dice",
+  "cost": 20,
+  "active": true,
+  "order": 3
+ },
+ "rewards/r-cookies": {
+  "name": "Bake cookies together",
+  "description": "",
+  "icon": "cookie",
+  "cost": 25,
+  "active": true,
+  "order": 4
+ },
+ "rewards/r-park": {
+  "name": "Playground of your choice",
+  "description": "Weekend morning trip",
+  "icon": "slide",
+  "cost": 30,
+  "active": true,
+  "order": 5
+ },
+ "rewards/r-trampoline": {
+  "name": "Trampoline park trip",
+  "description": "",
+  "icon": "rocket",
+  "cost": 80,
+  "active": true,
+  "order": 6
+ },
+ "penalties/p-hurt": {
+  "name": "Hurting someone",
+  "icon": "hand",
+  "points": 3,
+  "makeItRight": {
+   "task": "Do something kind for them",
+   "days": 1,
+   "refundPct": 100
+  },
+  "active": true,
+  "order": 0
+ },
+ "penalties/p-break": {
+  "name": "Throwing or breaking things",
+  "icon": "alert",
+  "points": 2,
+  "makeItRight": {
+   "task": "Help clean it up or fix it",
+   "days": 0,
+   "refundPct": 100
+  },
+  "active": true,
+  "order": 1
+ },
+ "log/jordan.2026-11-28": {
+  "childId": "jordan",
+  "day": "2026-11-28",
+  "entries": {
+   "seed001": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795868400000,
+    "decidedAt": 1795868400000,
+    "decidedBy": "auto"
+   },
+   "seed002": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795868760000,
+    "decidedAt": 1795868760000,
+    "decidedBy": "auto"
+   },
+   "seed003": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795869060000,
+    "decidedAt": 1795870560000,
+    "decidedBy": null
+   },
+   "seed004": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1795905600000,
+    "decidedAt": 1795907100000,
+    "decidedBy": null
+   },
+   "seed005": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795911900000,
+    "decidedAt": 1795911900000,
+    "decidedBy": "auto"
+   },
+   "seed006": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795912260000,
+    "decidedAt": 1795912260000,
+    "decidedBy": "auto"
+   },
+   "seed007": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795912680000,
+    "decidedAt": 1795914180000,
+    "decidedBy": null
+   },
+   "seed008": {
+    "kind": "chore",
+    "refId": "x-hamper",
+    "label": "Clothes in the hamper",
+    "icon": "basket",
+    "delta": 1,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795907100000,
+    "decidedAt": 1795908600000,
+    "decidedBy": null
+   },
+   "seed009": {
+    "kind": "chore",
+    "refId": "x-plants",
+    "label": "Water the plants",
+    "icon": "watering-can",
+    "delta": 3,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795878900000,
+    "decidedAt": 1795880400000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/kellan.2026-11-28": {
+  "childId": "kellan",
+  "day": "2026-11-28",
+  "entries": {
+   "seed00a": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795868580000,
+    "decidedAt": 1795868580000,
+    "decidedBy": "auto"
+   },
+   "seed00b": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795868940000,
+    "decidedAt": 1795868940000,
+    "decidedBy": "auto"
+   },
+   "seed00c": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795869240000,
+    "decidedAt": 1795870740000,
+    "decidedBy": null
+   },
+   "seed00d": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1795905780000,
+    "decidedAt": 1795907280000,
+    "decidedBy": null
+   },
+   "seed00e": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795912080000,
+    "decidedAt": 1795912080000,
+    "decidedBy": "auto"
+   },
+   "seed00f": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795912440000,
+    "decidedAt": 1795912440000,
+    "decidedBy": "auto"
+   },
+   "seed00g": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795912860000,
+    "decidedAt": 1795914360000,
+    "decidedBy": null
+   },
+   "seed00h": {
+    "kind": "chore",
+    "refId": "x-hamper",
+    "label": "Clothes in the hamper",
+    "icon": "basket",
+    "delta": 1,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795907280000,
+    "decidedAt": 1795908780000,
+    "decidedBy": null
+   },
+   "seed00i": {
+    "kind": "chore",
+    "refId": "x-plants",
+    "label": "Water the plants",
+    "icon": "watering-can",
+    "delta": 3,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795879080000,
+    "decidedAt": 1795880580000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/jordan.2026-11-29": {
+  "childId": "jordan",
+  "day": "2026-11-29",
+  "entries": {
+   "seed00j": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795954800000,
+    "decidedAt": 1795954800000,
+    "decidedBy": "auto"
+   },
+   "seed00k": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795955160000,
+    "decidedAt": 1795955160000,
+    "decidedBy": "auto"
+   },
+   "seed00l": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795955460000,
+    "decidedAt": 1795956960000,
+    "decidedBy": null
+   },
+   "seed00m": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1795992000000,
+    "decidedAt": 1795993500000,
+    "decidedBy": null
+   },
+   "seed00n": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795998300000,
+    "decidedAt": 1795998300000,
+    "decidedBy": "auto"
+   },
+   "seed00o": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795998660000,
+    "decidedAt": 1795998660000,
+    "decidedBy": "auto"
+   },
+   "seed00p": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795999080000,
+    "decidedAt": 1796000580000,
+    "decidedBy": null
+   },
+   "seed00q": {
+    "kind": "chore",
+    "refId": "x-plants",
+    "label": "Water the plants",
+    "icon": "watering-can",
+    "delta": 3,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795965300000,
+    "decidedAt": 1795966800000,
+    "decidedBy": null
+   },
+   "seed01v": {
+    "kind": "chore",
+    "refId": "x-dishwasher",
+    "label": "Help unload the dishwasher",
+    "icon": "dishwasher",
+    "delta": 5,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795986600000,
+    "decidedAt": 1795988100000,
+    "decidedBy": null
+   },
+   "seed01x": {
+    "kind": "bonus",
+    "delta": 2,
+    "label": "Helped Kellan find his shoes",
+    "status": "applied",
+    "ts": 1795957500000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/kellan.2026-11-29": {
+  "childId": "kellan",
+  "day": "2026-11-29",
+  "entries": {
+   "seed00r": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795954980000,
+    "decidedAt": 1795954980000,
+    "decidedBy": "auto"
+   },
+   "seed00s": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795955340000,
+    "decidedAt": 1795955340000,
+    "decidedBy": "auto"
+   },
+   "seed00t": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1795955640000,
+    "decidedAt": 1795957140000,
+    "decidedBy": null
+   },
+   "seed00u": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1795992180000,
+    "decidedAt": 1795993680000,
+    "decidedBy": null
+   },
+   "seed00v": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795998480000,
+    "decidedAt": 1795998480000,
+    "decidedBy": "auto"
+   },
+   "seed00w": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1795998840000,
+    "decidedAt": 1795998840000,
+    "decidedBy": "auto"
+   },
+   "seed00x": {
+    "kind": "chore",
+    "refId": "x-plants",
+    "label": "Water the plants",
+    "icon": "watering-can",
+    "delta": 3,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1795965480000,
+    "decidedAt": 1795966980000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/jordan.2026-11-30": {
+  "childId": "jordan",
+  "day": "2026-11-30",
+  "entries": {
+   "seed00y": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796041200000,
+    "decidedAt": 1796041200000,
+    "decidedBy": "auto"
+   },
+   "seed00z": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796041560000,
+    "decidedAt": 1796041560000,
+    "decidedBy": "auto"
+   },
+   "seed010": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796041860000,
+    "decidedAt": 1796043360000,
+    "decidedBy": null
+   },
+   "seed011": {
+    "kind": "chore",
+    "refId": "m-bag",
+    "label": "Shoes and backpack by the door",
+    "icon": "backpack",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796042400000,
+    "decidedAt": 1796042400000,
+    "decidedBy": "auto"
+   },
+   "seed012": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1796078400000,
+    "decidedAt": 1796079900000,
+    "decidedBy": null
+   },
+   "seed013": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796084700000,
+    "decidedAt": 1796084700000,
+    "decidedBy": "auto"
+   },
+   "seed014": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796085060000,
+    "decidedAt": 1796085060000,
+    "decidedBy": "auto"
+   },
+   "seed015": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796085480000,
+    "decidedAt": 1796086980000,
+    "decidedBy": null
+   },
+   "seed016": {
+    "kind": "chore",
+    "refId": "x-hamper",
+    "label": "Clothes in the hamper",
+    "icon": "basket",
+    "delta": 1,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1796079900000,
+    "decidedAt": 1796081400000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/kellan.2026-11-30": {
+  "childId": "kellan",
+  "day": "2026-11-30",
+  "entries": {
+   "seed017": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796041380000,
+    "decidedAt": 1796041380000,
+    "decidedBy": "auto"
+   },
+   "seed018": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796041740000,
+    "decidedAt": 1796041740000,
+    "decidedBy": "auto"
+   },
+   "seed019": {
+    "kind": "chore",
+    "refId": "m-bag",
+    "label": "Shoes and backpack by the door",
+    "icon": "backpack",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796042580000,
+    "decidedAt": 1796042580000,
+    "decidedBy": "auto"
+   },
+   "seed01a": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1796078580000,
+    "decidedAt": 1796080080000,
+    "decidedBy": null
+   },
+   "seed01b": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796084880000,
+    "decidedAt": 1796084880000,
+    "decidedBy": "auto"
+   },
+   "seed01c": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796085240000,
+    "decidedAt": 1796085240000,
+    "decidedBy": "auto"
+   },
+   "seed01d": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796085660000,
+    "decidedAt": 1796087160000,
+    "decidedBy": null
+   },
+   "seed01e": {
+    "kind": "chore",
+    "refId": "x-hamper",
+    "label": "Clothes in the hamper",
+    "icon": "basket",
+    "delta": 1,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1796080080000,
+    "decidedAt": 1796081580000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/jordan.2026-12-01": {
+  "childId": "jordan",
+  "day": "2026-12-01",
+  "entries": {
+   "seed01f": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796127600000,
+    "decidedAt": 1796127600000,
+    "decidedBy": "auto"
+   },
+   "seed01g": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796127960000,
+    "decidedAt": 1796127960000,
+    "decidedBy": "auto"
+   },
+   "seed01h": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796128260000,
+    "decidedAt": 1796129760000,
+    "decidedBy": null
+   },
+   "seed01i": {
+    "kind": "chore",
+    "refId": "m-bag",
+    "label": "Shoes and backpack by the door",
+    "icon": "backpack",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796128800000,
+    "decidedAt": 1796128800000,
+    "decidedBy": "auto"
+   },
+   "seed01j": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1796164800000,
+    "decidedAt": 1796166300000,
+    "decidedBy": null
+   },
+   "seed01k": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796171100000,
+    "decidedAt": 1796171100000,
+    "decidedBy": "auto"
+   },
+   "seed01l": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796171460000,
+    "decidedAt": 1796171460000,
+    "decidedBy": "auto"
+   },
+   "seed01m": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796171880000,
+    "decidedAt": 1796173380000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/kellan.2026-12-01": {
+  "childId": "kellan",
+  "day": "2026-12-01",
+  "entries": {
+   "seed01n": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796127780000,
+    "decidedAt": 1796127780000,
+    "decidedBy": "auto"
+   },
+   "seed01o": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796128140000,
+    "decidedAt": 1796128140000,
+    "decidedBy": "auto"
+   },
+   "seed01p": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796128440000,
+    "decidedAt": 1796129940000,
+    "decidedBy": null
+   },
+   "seed01q": {
+    "kind": "chore",
+    "refId": "m-bag",
+    "label": "Shoes and backpack by the door",
+    "icon": "backpack",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796128980000,
+    "decidedAt": 1796128980000,
+    "decidedBy": "auto"
+   },
+   "seed01r": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "approved",
+    "ts": 1796164980000,
+    "decidedAt": 1796166480000,
+    "decidedBy": null
+   },
+   "seed01s": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796171280000,
+    "decidedAt": 1796171280000,
+    "decidedBy": "auto"
+   },
+   "seed01t": {
+    "kind": "chore",
+    "refId": "n-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796171640000,
+    "decidedAt": 1796171640000,
+    "decidedBy": "auto"
+   },
+   "seed01u": {
+    "kind": "chore",
+    "refId": "n-toys",
+    "label": "Toys away",
+    "icon": "toys",
+    "delta": 2,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796172060000,
+    "decidedAt": 1796173560000,
+    "decidedBy": null
+   },
+   "seed01w": {
+    "kind": "chore",
+    "refId": "x-dishwasher",
+    "label": "Help unload the dishwasher",
+    "icon": "dishwasher",
+    "delta": 5,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1796161200000,
+    "decidedAt": 1796162700000,
+    "decidedBy": null
+   },
+   "seed01y": {
+    "kind": "reward",
+    "refId": "r-story",
+    "label": "Extra bedtime story",
+    "icon": "book-page",
+    "delta": -5,
+    "status": "approved",
+    "ts": 1796172600000,
+    "decidedAt": 1796172900000,
+    "decidedBy": null
+   }
+  }
+ },
+ "log/jordan.2026-12-02": {
+  "childId": "jordan",
+  "day": "2026-12-02",
+  "entries": {
+   "seed01z": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796213880000,
+    "decidedAt": 1796213880000,
+    "decidedBy": "auto"
+   },
+   "seed020": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796214240000,
+    "decidedAt": 1796214240000,
+    "decidedBy": "auto"
+   },
+   "seed021": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796214600000,
+    "decidedAt": 1796216100000,
+    "decidedBy": null
+   },
+   "seed022": {
+    "kind": "chore",
+    "refId": "m-bag",
+    "label": "Shoes and backpack by the door",
+    "icon": "backpack",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796215260000,
+    "decidedAt": 1796215260000,
+    "decidedBy": "auto"
+   },
+   "seed023": {
+    "kind": "chore",
+    "refId": "x-hamper",
+    "label": "Clothes in the hamper",
+    "icon": "basket",
+    "delta": 1,
+    "period": "anytime",
+    "status": "approved",
+    "ts": 1796248200000,
+    "decidedAt": 1796249700000,
+    "decidedBy": null
+   },
+   "seed024": {
+    "kind": "chore",
+    "refId": "a-table",
+    "label": "Set the table",
+    "icon": "table",
+    "delta": 2,
+    "period": "afternoon",
+    "status": "pending",
+    "ts": 1796251320000,
+    "decidedAt": null,
+    "decidedBy": null
+   },
+   "seed025": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796259300000,
+    "decidedAt": 1796259300000,
+    "decidedBy": "auto"
+   }
+  }
+ },
+ "log/kellan.2026-12-02": {
+  "childId": "kellan",
+  "day": "2026-12-02",
+  "entries": {
+   "seed026": {
+    "kind": "chore",
+    "refId": "m-dressed",
+    "label": "Get dressed",
+    "icon": "shirt",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796214120000,
+    "decidedAt": 1796214120000,
+    "decidedBy": "auto"
+   },
+   "seed027": {
+    "kind": "chore",
+    "refId": "m-teeth",
+    "label": "Brush teeth",
+    "icon": "toothbrush",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796214540000,
+    "decidedAt": 1796214540000,
+    "decidedBy": "auto"
+   },
+   "seed028": {
+    "kind": "chore",
+    "refId": "m-bed",
+    "label": "Make bed",
+    "icon": "bed",
+    "delta": 2,
+    "period": "morning",
+    "status": "rejected",
+    "ts": 1796214900000,
+    "decidedAt": 1796215800000,
+    "decidedBy": null,
+    "reason": "Let's do it together"
+   },
+   "seed029": {
+    "kind": "chore",
+    "refId": "m-bag",
+    "label": "Shoes and backpack by the door",
+    "icon": "backpack",
+    "delta": 1,
+    "period": "morning",
+    "status": "approved",
+    "ts": 1796215440000,
+    "decidedAt": 1796215440000,
+    "decidedBy": "auto"
+   },
+   "seed02a": {
+    "kind": "chore",
+    "refId": "x-dishwasher",
+    "label": "Help unload the dishwasher",
+    "icon": "dishwasher",
+    "delta": 5,
+    "period": "anytime",
+    "status": "pending",
+    "ts": 1796253600000,
+    "decidedAt": null,
+    "decidedBy": null
+   },
+   "seed02b": {
+    "kind": "chore",
+    "refId": "n-pjs",
+    "label": "Pajamas on",
+    "icon": "hanger",
+    "delta": 1,
+    "period": "night",
+    "status": "approved",
+    "ts": 1796259480000,
+    "decidedAt": 1796259480000,
+    "decidedBy": "auto"
+   },
+   "seed02c": {
+    "kind": "reward",
+    "refId": "r-dessert",
+    "label": "Pick tonight's dessert",
+    "icon": "ice-cream",
+    "delta": -6,
+    "status": "pending",
+    "ts": 1796254320000
+   }
+  }
+ }
+}
