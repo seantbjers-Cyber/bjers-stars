@@ -18,8 +18,11 @@ export function deepMerge(base, patch) {
   return out
 }
 
-export function createLocalAdapter() {
+// initial: what to start from when this browser has nothing saved, including when it
+// will not let the page save at all (the screens then work but do not share changes).
+export function createLocalAdapter(initial) {
   let data = load()
+  if (initial && !Object.keys(data).length) data = JSON.parse(JSON.stringify(initial))
   const listeners = new Set()
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch { /* storage may be off */ } }

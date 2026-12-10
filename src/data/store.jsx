@@ -4,7 +4,7 @@ import { createDbAdapter } from './adapters/db.js'
 import { createSupaAdapter } from './adapters/supa.js'
 import { SANDBOX, WEB } from '../config.js'
 import { clearDevice, getDevice, setDevice } from './device.js'
-import { seedSandbox } from './sandbox.js'
+import { SANDBOX_SEED, seedSandbox } from './sandbox.js'
 import { rpc } from './rpc.js'
 import { DEFAULT_SETTINGS, balancesOf, byOrder, flatten, toList } from './model.js'
 import { addDays, dayKey, newId } from './time.js'
@@ -52,7 +52,7 @@ export function StoreProvider({ children }) {
     ;(async () => {
       if (SANDBOX) {
         seedSandbox()
-        setAdapter(createLocalAdapter())
+        setAdapter(createLocalAdapter(SANDBOX_SEED))
         setMode('sandbox')
         setMeId('A grown-up')
         return
