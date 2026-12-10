@@ -2,8 +2,9 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { createLocalAdapter } from './adapters/local.js'
 import { createDbAdapter } from './adapters/db.js'
 import { createSupaAdapter } from './adapters/supa.js'
-import { WEB } from '../config.js'
+import { SANDBOX, WEB } from '../config.js'
 import { clearDevice, getDevice, setDevice } from './device.js'
+import { seedSandbox } from './sandbox.js'
 import { rpc } from './rpc.js'
 import { DEFAULT_SETTINGS, balancesOf, byOrder, flatten, toList } from './model.js'
 import { addDays, dayKey, newId } from './time.js'
@@ -49,6 +50,13 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     let cancelled = false
     ;(async () => {
+      if (SANDBOX) {
+        seedSandbox()
+        setAdapter(createLocalAdapter())
+        setMode('sandbox')
+        setMeId('A grown-up')
+        return
+      }
       if (WEB) {
         const dev = getDevice()
         if (dev && dev.key) {

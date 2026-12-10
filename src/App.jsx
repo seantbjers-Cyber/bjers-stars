@@ -7,6 +7,8 @@ import Kids from './surfaces/Kids.jsx'
 import Parents from './surfaces/Parents.jsx'
 import Panel from './surfaces/Panel.jsx'
 import { ParentGate, RoleChooser } from './surfaces/Pair.jsx'
+import { SANDBOX } from './config.js'
+import { sandboxDevice } from './data/sandbox.js'
 
 const SURFACES = [
   ['wall', 'tablet', 'Kitchen screen'],
@@ -15,6 +17,8 @@ const SURFACES = [
   ['panel', 'cog', 'Admin panel'],
 ]
 const LOCK_AFTER_MS = 3 * 60 * 1000
+// In the playground each frame is told which device it is by its address.
+const SANDBOX_DEVICE = SANDBOX ? sandboxDevice() : null
 
 function surfaceOf(v) {
   if (v.startsWith('kids')) return 'kids'
@@ -26,9 +30,12 @@ function surfaceOf(v) {
 export default function App() {
   const st = useStore()
   const web = st.mode === 'web'
-  const dev = st.device
-  const role = web ? (dev && dev.role) || null : 'parent'
-  const start = !web ? 'wall' : role === 'kitchen' ? 'wall' : role === 'child' ? `kids-${dev.childId}` : 'parents'
+  const sandbox = st.mode === 'sandbox'
+  // A paired device (or a playground frame) has a role; the old artifact view acts as a parent.
+  const asDevice = web || sandbox
+  const dev = sandbox ? SANDBOX_DEVICE : st.device
+  const role = asDevice ? (dev && dev.role) || null : 'parent'
+  const start = !asDevice ? 'wall' : role === 'kitchen' ? 'wall' : role === 'child' ? `kids-${dev.childId}` : (dev && dev.start) || 'parents'
   const [view, go] = useHash(start)
   const [fs, setFs] = useState(false)
   const [unlocked, setUnlocked] = useState(false)
@@ -42,7 +49,7 @@ export default function App() {
   }, [])
 
   // After a device is set up (or changed), open its home screen.
-  useEffect(() => { if (web && role) go(start) }, [web, role, start]) // eslint-disable-line
+  useEffect(() => { if (asDevice && role) go(start) }, [asDevice, role, start]) // eslint-disable-line
 
   // Grown-up screens on the kitchen screen or a child's tablet lock again after a quiet spell.
   useEffect(() => {
@@ -65,7 +72,7 @@ export default function App() {
   }
   if (web && !role) return <><RoleChooser /><Toast toast={st.toast} /></>
 
-  const locked = web && role !== 'parent' && !unlocked
+  const locked = asDevice && role !== 'parent' && !unlocked
   const surface = locked ? (role === 'kitchen' ? 'wall' : 'kids') : surfaceOf(view)
   const openGate = () => setGate(true)
 
@@ -88,7 +95,7 @@ export default function App() {
                 <Icon name={icon} size={18} /><span>{label}</span>
               </button>
             ))}
-            {web && role !== 'parent' ? (
+            {asDevice && role !== 'parent' ? (
               <button onClick={() => { setUnlocked(false); go(start) }} aria-label="Lock the grown-up screens"><Icon name="lock" size={18} /><span>Lock</span></button>
             ) : null}
           </nav>

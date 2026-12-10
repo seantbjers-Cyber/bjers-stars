@@ -45,6 +45,9 @@ connection is down.
 Vercel builds the `main` branch with `npm run build:web` (see `vercel.json`) and publishes
 `dist/`.
 
+## Playground
+`npm run build:sandbox` builds a practice copy whose data stays in the browser, for trying ideas without touching the family's data. Each copy can act as a device from its address: `?as=child&child=jordan`, `?as=kitchen`, or `?as=parent` (add `&start=panel` to open on the admin panel). Copies open side by side in one browser share their data and update each other. It starts from `src/data/sandbox-seed.local.json` when that file exists (a copy of the family's chores and rewards, kept out of git) and from the sample family in `scripts/seed.json` otherwise. The published playground page puts five of these copies in device frames.
+
 ## Build and test
     npm install
     npx vite build                         # Claude artifact version
