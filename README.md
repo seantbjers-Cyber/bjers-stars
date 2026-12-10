@@ -49,7 +49,7 @@ Vercel builds the `main` branch with `npm run build:web` (see `vercel.json`) and
 `npm run build:sandbox` builds a practice copy whose data stays in the browser, for trying ideas without touching the family's data. Each copy can act as a device from its address: `?as=child&child=jordan`, `?as=kitchen`, or `?as=parent` (add `&start=panel` to open on the admin panel). Copies open side by side in one browser share their data and update each other. It starts from `src/data/sandbox-seed.local.json` when that file exists (a copy of the family's chores and rewards, kept out of git) and from the sample family in `scripts/seed.json` otherwise. The published playground page is `playground/index.html`, which puts five of these copies in device frames. To rebuild it, run `npm run build:sandbox`, copy `dist/index.html` to `playground/app.html`, and publish the two files together.
 
 ## Repository and deploys
-This repository is private. On Vercel's free plan a push to a private repository only deploys when GitHub ties the commit to the account that owns the Vercel project, seantbjers-Cyber. Commits made here use that account's GitHub no-reply address, 231504461+seantbjers-Cyber@users.noreply.github.com, so they deploy.
+This repository should be private. On Vercel's free plan, a push to a private repository only deploys when GitHub ties the commit to the account that owns the Vercel project, seantbjers-Cyber. Commits made here use that account's GitHub no-reply address, 231504461+seantbjers-Cyber@users.noreply.github.com, so they deploy whether the repository is public or private.
 
 ## Build and test
     npm install

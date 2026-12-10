@@ -8,6 +8,9 @@ export const PERIODS = [
 ]
 export const PERIOD_ORDER = { morning: 0, afternoon: 1, night: 2, anytime: 3 }
 export const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+// The family's rule for every calendar and list of days: Monday first, the weekend together at the end.
+export const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]
+export const isWeekend = (i) => i === 0 || i === 6
 
 export function dayKey(d = new Date()) {
   const y = d.getFullYear()

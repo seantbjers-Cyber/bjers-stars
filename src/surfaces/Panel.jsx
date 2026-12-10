@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../data/store.jsx'
 import { CHILD_COLORS, needsYou, progressOf, streakOf, toList, byOrder, sortChores, unit } from '../data/model.js'
-import { DAY_NAMES, PERIODS, fmtLongDate, greeting, fmtWhen } from '../data/time.js'
+import { DAY_NAMES, PERIODS, WEEK_ORDER, fmtLongDate, greeting, fmtWhen, isWeekend } from '../data/time.js'
 import { ICON_CHOICES, Icon } from '../ui/icons.jsx'
 import { Avatar, Field, IconPicker, Modal, Ring, Sheet, Toggle, initialOf } from '../ui/common.jsx'
 import { ActivityFeed, AdjustModal, BonusModal, ChoreBoard, NeedsList, PenaltyModal } from './familybits.jsx'
@@ -16,7 +16,7 @@ function schedLabel(days) {
   if (d.length === 7) return 'Daily'
   if (d.join() === '1,2,3,4,5') return 'Weekdays'
   if (d.join() === '0,6') return 'Weekends'
-  return d.map((x) => DAY_NAMES[x]).join(' · ')
+  return WEEK_ORDER.filter((x) => d.includes(x)).map((x) => DAY_NAMES[x]).join(' · ')
 }
 
 /* ---------------- editors ---------------- */
@@ -73,7 +73,7 @@ function ChoreEditor({ item, onClose }) {
       <div className="pickrow">{kids.map((k) => <button type="button" key={k.id} className={`pick ${(d.assigned || []).includes(k.id) ? 'on' : ''}`} onClick={() => toggleIn('assigned', k.id)}>{k.name}</button>)}</div>
       <span className="field-hint">Leave everyone unselected to give it to all children.</span>
       <div className="sheet-sec">WHEN</div>
-      <div className="pickrow">{DAY_NAMES.map((n, i) => <button type="button" key={n} className={`pick ${(d.days || []).includes(i) ? 'on' : ''}`} onClick={() => toggleIn('days', i)}>{n}</button>)}</div>
+      <div className="pickrow">{WEEK_ORDER.map((i) => <button type="button" key={i} className={`pick ${isWeekend(i) ? 'wk' : ''} ${(d.days || []).includes(i) ? 'on' : ''}`} onClick={() => toggleIn('days', i)}>{DAY_NAMES[i]}</button>)}</div>
       <div className="pickrow">
         <button type="button" className="btn sm" onClick={() => set('days', [0, 1, 2, 3, 4, 5, 6])}>Daily</button>
         <button type="button" className="btn sm" onClick={() => set('days', [1, 2, 3, 4, 5])}>Weekdays</button>
