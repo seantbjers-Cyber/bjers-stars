@@ -5,6 +5,7 @@ import { fmtClock, fmtLongDate } from '../data/time.js'
 import { Icon } from '../ui/icons.jsx'
 import { Avatar, Bar, Ring, StarPill, useTick } from '../ui/common.jsx'
 import { MakeItRight, RedeemModal, RoutineCard, WithdrawModal, groupByPeriod, useKid, useKidDay, PreReaderTiles } from './kidbits.jsx'
+import { WeatherCard } from './weather.jsx'
 
 function KioskRow({ chore, claim, onClaim, onWithdraw, onHelp, help }) {
   const s = stateOf(claim)
@@ -142,6 +143,7 @@ function ChildScreen({ child, left, idle, onSwitch }) {
               </div>}
         </section>
         <aside className="k-side">
+          <WeatherCard child={child} />
           <div className="k-tile k-today">
             <h4>Today</h4>
             <Ring value={p.claimed} total={p.total} size={210} stroke={24} color="#2ecc71" label={`${p.claimed} of ${p.total} chores done`}>

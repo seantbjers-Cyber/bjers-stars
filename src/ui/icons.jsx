@@ -18,7 +18,7 @@ const REG = {
   home: m.mdiHomeOutline, cog: m.mdiCogOutline, pulse: m.mdiPulse, alert: m.mdiAlertCircleOutline, bolt: m.mdiLightningBolt,
   search: m.mdiMagnify, pencil: m.mdiPencilOutline, dots: m.mdiDotsVertical, fullscreen: m.mdiFullscreen,
   'fullscreen-exit': m.mdiFullscreenExit, lock: m.mdiLock, backspace: m.mdiBackspaceOutline, back: m.mdiArrowLeft,
-  'chev-left': m.mdiChevronLeft, 'chev-right': m.mdiChevronRight, collapse: m.mdiChevronDoubleLeft, menu: m.mdiMenu,
+  'chev-left': m.mdiChevronLeft, 'chev-right': m.mdiChevronRight, 'chev-up': m.mdiChevronUp, 'chev-down': m.mdiChevronDown, collapse: m.mdiChevronDoubleLeft, menu: m.mdiMenu,
   'plus-minus': m.mdiPlusMinusVariant, fire: m.mdiFire, handshake: m.mdiHandshake, help: m.mdiHelpCircleOutline,
   bell: m.mdiBellOutline, undo: m.mdiUndo, trash: m.mdiTrashCanOutline, flag: m.mdiFlag, hand: m.mdiHandBackRight,
   smile: m.mdiEmoticonHappyOutline, party: m.mdiPartyPopper, paw: m.mdiPaw, apple: m.mdiFoodApple, shoe: m.mdiShoeSneaker,

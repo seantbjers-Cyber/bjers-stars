@@ -11,6 +11,10 @@ export const DEFAULT_SETTINGS = {
   undoSeconds: 10,
   sounds: true,
   helpButtons: true,
+  weatherOn: true,
+  weatherPlace: 'Bristol, CT',
+  weatherLat: 41.6718,
+  weatherLon: -72.9493,
 }
 
 export const CHILD_COLORS = ['#ff7043', '#42a5f5', '#ab47bc', '#26a69a', '#ec407a', '#ffa726', '#5c6bc0', '#8d6e63']

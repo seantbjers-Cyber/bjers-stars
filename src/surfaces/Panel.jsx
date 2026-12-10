@@ -470,6 +470,10 @@ function SetupPage() {
         <Toggle checked={settings.helpButtons !== false} onChange={(v) => save({ helpButtons: v })} label={"Show I'm stuck buttons"} hint="A child can ask a grown-up for help with a chore." />
       </div>
       <div className="setup-sec">
+        <h3>Weather</h3>
+        <Toggle checked={settings.weatherOn !== false} onChange={(v) => save({ weatherOn: v })} label="Show the weather on the kids' screens" hint={`Today's weather and what to wear, for ${settings.weatherPlace || 'Bristol, CT'}. Tap it to see the rest of the week.`} />
+      </div>
+      <div className="setup-sec">
         <h3>Approvals and balances</h3>
         <Field label="Approve claims nobody reviews after" row><select value={settings.autoApproveHours || 0} onChange={(e) => save({ autoApproveHours: Number(e.target.value) })}><option value={0}>Never</option>{[2, 4, 8, 12, 24].map((n) => <option key={n} value={n}>{n} hours</option>)}</select></Field>
         <Toggle checked={!!settings.allowNegative} onChange={(v) => save({ allowNegative: v })} label="Let a balance go below zero" hint="Off matches TaskMate's default and the research brief." />

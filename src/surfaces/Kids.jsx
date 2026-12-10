@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons.jsx'
 import { Avatar, Bar, StarPill } from '../ui/common.jsx'
 import { ChildChoresBody, FamilyGoalCard, MakeItRight, ResetChip, RewardsCard, RoutineCard } from './kidbits.jsx'
 import { ChoreBoardCard, OverviewCard } from './familybits.jsx'
+import { WeatherCard } from './weather.jsx'
 
 function NextUp({ child }) {
   const { rewards, balances, entries, settings } = useStore()
@@ -57,7 +58,7 @@ export default function Kids({ view, go, onlyChildId = null, onGrownups = null }
       <div className="ha solo">
         {child ? (
           <div className="masonry">
-            <div className="col"><ChildCard child={child} onGrownups={onGrownups} /></div>
+            <div className="col"><WeatherCard child={child} /><ChildCard child={child} onGrownups={onGrownups} /></div>
             <div className="col"><RoutineCard child={child} /><FamilyGoalCard /></div>
             <div className="col"><RewardsCard child={child} /></div>
           </div>
