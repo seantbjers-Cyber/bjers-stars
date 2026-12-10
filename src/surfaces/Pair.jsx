@@ -31,7 +31,7 @@ export function PairScreen() {
     <div className="pair">
       <form className="pair-card" onSubmit={submit}>
         <span className="pair-logo"><Icon name="star" size={40} color="#fff" /></span>
-        <h1>Bjers Stars</h1>
+        <h1>Treehouse Stars</h1>
         <p>Pair this device with the family. Enter the code from the setup message, or make a new one in Setup on a grown-up&apos;s phone.</p>
         <input className="pair-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 12))}
           autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} placeholder="ABCD2345" aria-label="Pairing code" />

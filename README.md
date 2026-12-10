@@ -1,6 +1,6 @@
-# Bjers Stars (prototype)
+# Treehouse Stars (prototype)
 
-A chores, routines and stars app for the family. This first version deliberately imitates
+A chores, routines and stars app for the family. It was called Bjers Stars until December 10, 2026; the repository, the web address, the `bs_` tables and the browser storage keys keep the old name so every paired device stays paired. This first version deliberately imitates
 TaskMate's layout so we can see how a standard app in this space looks and behaves before
 designing our own. See NOTICES.md.
 

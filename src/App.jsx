@@ -81,7 +81,7 @@ export default function App() {
     <>
       {!fs && !locked ? (
         <header className="proto">
-          <span className="proto-name"><Icon name="star" size={22} color="#f5b301" /><span className="pn">Bjers Stars</span> <small>TaskMate-style prototype</small></span>
+          <span className="proto-name"><Icon name="star" size={22} color="#f5b301" /><span className="pn">Treehouse Stars</span> <small>TaskMate-style prototype</small></span>
           <nav className="proto-tabs" aria-label="Screens">
             {SURFACES.map(([id, icon, label]) => (
               <button key={id} className={surface === id ? 'on' : ''} onClick={() => go(id)} aria-current={surface === id ? 'page' : undefined}>

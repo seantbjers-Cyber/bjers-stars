@@ -563,7 +563,7 @@ export default function Panel({ view, go }) {
       <aside className="side" aria-label="Admin sections">
         <div className="side-brand">
           <span className="logo"><Icon name="star" size={24} color="#fff" /></span>
-          <div><b>Bjers Stars</b><code>v0.1 prototype</code></div>
+          <div><b>Treehouse Stars</b><code>v0.1 prototype</code></div>
           <button className="icon-btn" style={{ marginLeft: 'auto' }} onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}><Icon name={collapsed ? 'chev-right' : 'collapse'} size={20} /></button>
         </div>
         {nav.map((n) => (n.length === 1 ? <div className="side-grp" key={n[0]}>{n[0]}</div> : (
@@ -578,7 +578,7 @@ export default function Panel({ view, go }) {
       <div className="pmain">
         <div className="ptop">
           <button className="icon-btn show-sm" onClick={() => setOpen(!open)} aria-label="Menu"><Icon name="menu" size={22} /></button>
-          <span className="crumb">Bjers Stars <span>/</span> <b>{PAGES[page] || 'Today'}</b></span>
+          <span className="crumb">Treehouse Stars <span>/</span> <b>{PAGES[page] || 'Today'}</b></span>
           <Search go={go} openEditor={openEditor} />
           {kids.length ? (
             <div className="kidfilter" role="group" aria-label="Filter by child">
