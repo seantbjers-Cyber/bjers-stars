@@ -410,19 +410,28 @@ function DevicesSection() {
       </div>
       <div className="setup-sec">
         <h3>This device</h3>
-        <span><b>{device.label || 'This device'}</b> <span className="muted">&middot; {thisRole}</span></span>
-        <div className="toolbar">
-          <button className="btn" onClick={() => saveDevice({ role: null })}>Change what it is for</button>
-          <button className="btn danger" onClick={() => setRemoving({ me: true, label: device.label })}>Unpair this device</button>
-        </div>
+        {device.via === 'treehouse' ? (
+          <>
+            <span><b>{device.label || 'This device'}</b> <span className="muted">&middot; Grown-up, through Treehouse</span></span>
+            <span className="field-hint">Signed in through the Treehouse command center. Remove it there, in Setup, and it loses Stars too.</span>
+          </>
+        ) : (
+          <>
+            <span><b>{device.label || 'This device'}</b> <span className="muted">&middot; {thisRole}</span></span>
+            <div className="toolbar">
+              <button className="btn" onClick={() => saveDevice({ role: null })}>Change what it is for</button>
+              <button className="btn danger" onClick={() => setRemoving({ me: true, label: device.label })}>Unpair this device</button>
+            </div>
+          </>
+        )}
       </div>
       <div className="setup-sec">
         <h3>Family devices</h3>
         {list === null ? <span className="muted">Loading</span> : list.map((d) => (
           <div className="dev-row" key={d.id}>
             <Icon name={d.role === 'kitchen' ? 'tablet' : d.role === 'child' ? 'child' : 'phone'} size={24} color="#6b7280" />
-            <span className="main"><b>{d.label}{d.me ? ' (this device)' : ''}</b><small>{roleText(d)} &middot; last seen {fmtWhen(Date.parse(d.last_seen_at), now)}</small></span>
-            {!d.me ? <button className="btn sm danger" onClick={() => setRemoving(d)}>Remove</button> : null}
+            <span className="main"><b>{d.label}{d.me ? ' (this device)' : ''}</b><small>{roleText(d)}{d.treehouse ? ', through Treehouse' : ''} &middot; last seen {fmtWhen(Date.parse(d.last_seen_at), now)}</small></span>
+            {!d.me && !d.treehouse ? <button className="btn sm danger" onClick={() => setRemoving(d)}>Remove</button> : null}
           </div>
         ))}
         <div className="toolbar">

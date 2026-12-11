@@ -8,3 +8,8 @@ export const MISCONFIGURED = WEB_BUILD && !WEB
 // The playground build: a practice copy whose data stays in this browser, where each frame
 // is told which device to act as.
 export const SANDBOX = import.meta.env.MODE === 'sandbox'
+// The Treehouse command center shows the parents' side of Stars in a frame and hands it this
+// device's Stars key, so a grown-up signed in to Treehouse needs no second pairing.
+export const TREEHOUSE_ORIGIN = import.meta.env.VITE_TREEHOUSE_ORIGIN || 'https://bjers-treehouse.vercel.app'
+export const EMBED = WEB && typeof window !== 'undefined' && window.parent !== window &&
+  new URLSearchParams(window.location.search).get('embed') === 'treehouse'

@@ -7,7 +7,7 @@ import Kids from './surfaces/Kids.jsx'
 import Parents from './surfaces/Parents.jsx'
 import Panel from './surfaces/Panel.jsx'
 import { ParentGate, RoleChooser } from './surfaces/Pair.jsx'
-import { SANDBOX } from './config.js'
+import { EMBED, SANDBOX } from './config.js'
 import { sandboxDevice } from './data/sandbox.js'
 
 const SURFACES = [
@@ -16,6 +16,8 @@ const SURFACES = [
   ['parents', 'shield', 'Parents'],
   ['panel', 'cog', 'Admin panel'],
 ]
+// Inside the Treehouse command center only the parents' side is offered.
+const TABS = EMBED ? SURFACES.filter(([id]) => id === 'parents' || id === 'panel') : SURFACES
 const LOCK_AFTER_MS = 3 * 60 * 1000
 // In the playground each frame is told which device it is by its address.
 const SANDBOX_DEVICE = SANDBOX ? sandboxDevice() : null
@@ -90,7 +92,7 @@ export default function App() {
         <header className="proto">
           <span className="proto-name"><Icon name="star" size={22} color="#f5b301" /><span className="pn">Treehouse Stars</span> <small>TaskMate-style prototype</small></span>
           <nav className="proto-tabs" aria-label="Screens">
-            {SURFACES.map(([id, icon, label]) => (
+            {TABS.map(([id, icon, label]) => (
               <button key={id} className={surface === id ? 'on' : ''} onClick={() => go(id)} aria-current={surface === id ? 'page' : undefined}>
                 <Icon name={icon} size={18} /><span>{label}</span>
               </button>

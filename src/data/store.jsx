@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { createLocalAdapter } from './adapters/local.js'
 import { createDbAdapter } from './adapters/db.js'
 import { createSupaAdapter } from './adapters/supa.js'
-import { SANDBOX, WEB } from '../config.js'
+import { EMBED, SANDBOX, TREEHOUSE_ORIGIN, WEB } from '../config.js'
 import { clearDevice, getDevice, setDevice } from './device.js'
 import { SANDBOX_SEED, seedSandbox } from './sandbox.js'
 import { rpc } from './rpc.js'
@@ -61,7 +61,15 @@ export function StoreProvider({ children }) {
         const dev = getDevice()
         if (dev && dev.key) {
           setAdapter(createSupaAdapter(dev, {
-            onRevoked: () => { clearDevice(); try { location.reload() } catch { /* nothing to reload */ } },
+            onRevoked: () => {
+              if (EMBED) {
+                // Treehouse decides who may open Stars from it; tell it, and stop here.
+                try { window.parent.postMessage({ type: 'stars:revoked' }, TREEHOUSE_ORIGIN) } catch { /* not in Treehouse */ }
+                setFatal('Stars stopped accepting this device. Check its pairing in Treehouse.')
+                return
+              }
+              clearDevice(); try { location.reload() } catch { /* nothing to reload */ }
+            },
             onStatus: (st) => setNet(st),
           }))
           setMode('web')

@@ -45,6 +45,9 @@ connection is down.
 Vercel builds the `main` branch with `npm run build:web` (see `vercel.json`) and publishes
 `dist/`.
 
+## Inside the Treehouse command center
+The Treehouse command center (https://bjers-treehouse.vercel.app, in the bjers-home repository) has a Stars tab that shows this app's parents' side in a frame, at `/?embed=treehouse`. There the app keeps no pairing of its own: it asks the command center for a key with a `stars:ready` message, accepts a `stars:key` message only from the command center's address (`VITE_TREEHOUSE_ORIGIN`, https://bjers-treehouse.vercel.app by default), keeps the key in memory, and offers only the Parents and Admin panel screens. The command center gets that key from `bh_stars_key`, which works it out from its own grown-up key and makes one Stars device per Treehouse grown-up device, so a grown-up paired with Treehouse needs no second pairing. Setup lists those devices as coming through Treehouse and does not remove them; removing the device in Treehouse's Setup closes Stars too. If the key stops working, the frame tells the command center with `stars:revoked`. `tests/embed.py` checks all of this, including that another site cannot hand the frame a key.
+
 ## Playground
 `npm run build:sandbox` builds a practice copy whose data stays in the browser, for trying ideas without touching the family's data. Each copy can act as a device from its address: `?as=child&child=jordan`, `?as=kitchen`, or `?as=parent` (add `&start=panel` to open on the admin panel). Copies open side by side in one browser share their data and update each other. It starts from `src/data/sandbox-seed.local.json` when that file exists (a copy of the family's chores and rewards, kept out of git) and from the sample family in `scripts/seed.json` otherwise. The published playground page is `playground/index.html`, which puts five of these copies in device frames. To rebuild it, run `npm run build:sandbox`, copy `dist/index.html` to `playground/app.html`, and publish the two files together.
 
@@ -58,3 +61,4 @@ This repository should be private. On Vercel's free plan, a push to a private re
     node scripts/seed.mjs 2026-12-02 5     # sample family -> scripts/seed.json
     python3 tests/flows.py                 # artifact version, end to end, against dist/
     python3 tests/web.py                   # web app against a stand-in for the bs_ functions
+    VITE_TREEHOUSE_ORIGIN=http://127.0.0.1:5181 npm run build:web && python3 tests/embed.py   # inside Treehouse
